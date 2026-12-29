@@ -9,6 +9,7 @@
     <link rel='stylesheet' href='style/layout.css'>
     <link rel='stylesheet' href='style/colors.css'>
     <link rel='stylesheet' href='style/styles.css'>
+    <link rel='stylesheet' href='style/schemes.css'>
 
     <link rel='preconnect' href='https://fonts.googleapis.com'>
     <link rel='preconnect' href='https://fonts.gstatic.com' crossorigin>
@@ -16,7 +17,39 @@
     <link href='https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,100..900;1,100..900&display=swap' rel='stylesheet'>
   </head>
   <body class='combo-206'>
-    <div id='forecast-container' class='flex-row flex-gap-2'></div>
+    <div class='flex-row flex-gap-2'>
+      <div id='hero'>
+        <div class='time cell mb-2'>
+          <h1 class='now mb-0'></h1>
+          <div class='mb-3 fs-md'>
+            <span class='dow'></span><br>
+            <span class='month'></span> <span class='dom'></span> 
+          </div>
+        </div>
+
+        <div class='ground cell'>
+          <div class='loc fs-md mb-3'></div>
+
+          <div class='mb-3'>
+            <span class='material-symbols-outlined'>rainy</span>
+            <span class='precip'></span>
+
+            <div>
+              <span class='material-symbols-outlined'>device_thermostat</span>
+              <span class='temp'></span>°
+            </div>
+
+             <div>
+              <span class='material-symbols-outlined'>air</span>
+              <span class='windspeed'></span>m/s
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div id='forecast-container' class='flex-row flex-1 flex-gap-2'>
+      </div>
+    </div>
 
     <template id='hourly-card-template'>
       <div class='hour-cell flex-col flex-gap-2'>
@@ -73,20 +106,44 @@
       const lat = urlParams.get('lat');
       const lon = urlParams.get('lon');
       const colsParam = urlParams.get('cols');
+      const hero = document.getElementById('hero');
       const container = document.getElementById('forecast-container');
       const template = document.getElementById('hourly-card-template');
       const styles = [
         'combo-21', 'combo-88', 'combo-149', 'combo-152', 'combo-188', 'combo-206',
       ];
+      const timeFormat = {
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      };
       var styleIndex = 0, minuteCount = 0;
 
-      function populate(hourlyData) {  
-        // Clear any existing content
+      function windspeed(wind) {
+        return wind > 10 ? Math.round(wind) : wind;
+      }
+
+      function updateHero(item) {
+        const now = new Date();
+        tc(hero, '.now', now.toLocaleTimeString('en-GB', timeFormat));
+        tc(hero, '.dow', new Intl.DateTimeFormat(undefined, { weekday: 'long' }).format(now));
+        tc(hero, '.month', new Intl.DateTimeFormat(undefined, { month: 'long' }).format(now));
+        tc(hero, '.dom', now.getDate());
+
+        tc(hero, '.temp', item.temp);
+        setVariableWeight(qs(hero, '.precip'), item.precip, 0, 0.49, 'mm');
+        tc(hero, '.windspeed', windspeed(item.wind_10m));
+      }
+
+      function populate(hourlyData) {
+        updateHero(hourlyData.shift());
+
+        // Clear any existing hourly cells
         container.replaceChildren();
 
         // Create a fragment to batch DOM updates for speed
         const fragment = document.createDocumentFragment();
-        var columns = colsParam ? colsParam : 6;
+        var columns = colsParam ? colsParam : 4;
 
         hourlyData.forEach(item => {
           columns --;
@@ -98,8 +155,7 @@
             setVariableWeight(qs(clone, '.precip'), item.precip, 0, 0.49, 'mm');
             qs(clone, '.temp').textContent = item.temp;
             qs(clone, '.humid').textContent = item.humid;
-            var wind = item.wind_10m;
-            qs(clone, '.windspeed').textContent = wind > 10 ? Math.round(wind) : wind;
+            qs(clone, '.windspeed').textContent = windspeed(item.wind_10m);
             qs(clone, '.time').textContent = item.time;
             fragment.appendChild(clone);
           }
@@ -122,7 +178,7 @@
           fetchWeather(lat, lon).then(data => populate(data));
         }
       }
-      const interval = new ManagedInterval(60, update);
+      const interval = new ManagedInterval(30, update);
 
       /* Go full-screen on tap. */
       function goFullscreen() {
@@ -144,6 +200,8 @@
         }
       }
       requestWakeLock();
+
+      fetchLocation(lat, lon).then(town => qs(hero, '.loc').textContent = town);
     </script>
   </body>
 </html>

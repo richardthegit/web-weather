@@ -24,6 +24,10 @@
   margin-top: var(--space-3);
 }
 
+.mb-0 {
+  margin-bottom: 0px;
+}
+
 .mb-1 {
   margin-bottom: var(--space-1);
 }
@@ -56,6 +60,12 @@
 .flex-row {
   display: flex;
   flex-direction: row;
+}
+
+.flex-1 {
+  flex-grow: 1;
+  flex-shrink: 1;
+  flex-basis: 0%;
 }
 
 /* An image as a immediate child of flex container using 'align-items: stretch'

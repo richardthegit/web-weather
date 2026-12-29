@@ -6,6 +6,15 @@ function defaultArg(arg, def) {
   return typeof arg !== 'undefined' ? arg : def;
 }
 
+/**
+ * Return the name of the town closest to the passed coordinates.
+ */
+async function fetchLocation(latitude, longitude) {
+  const url = new URL(`https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=${latitude}&lon=${longitude}`);
+  const response = await fetch(url);
+  const data = await response.json();
+  return data.address.town;
+}
 
 /**
  * Return the forecast for the specified location. This is unpacked such that an
@@ -20,7 +29,7 @@ async function fetchWeather(latitude, longitude) {
     hourly: 'temperature_2m,relative_humidity_2m,precipitation,cloud_cover_low,cloud_cover_mid,cloud_cover_high,wind_speed_10m,is_day',
     wind_speed_unit: 'ms',
     timezone: 'UTC',
-    forecast_days: '2'
+    forecast_days: '1'
   };
 
   const url = new URL(baseUrl);
@@ -63,6 +72,10 @@ async function fetchWeather(latitude, longitude) {
 
 function qs(element, className) {
   return element.querySelector(className);
+}
+
+function tc(element, classname, text) {
+  qs(element, classname).textContent = text;
 }
 
 /**

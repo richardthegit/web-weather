@@ -6,6 +6,10 @@ body {
   padding: var(--space-2);
 }
 
+h1 {
+  font-size: 60px;
+}
+
 * {
   transition: background-color 1s ease, color 1s ease;
 }
@@ -20,6 +24,23 @@ body {
 
 .fw-3 {
   font-weight: 800;
+}
+
+.fs-md {
+  font-size: 32px;
+}
+
+.fs-lg {
+  font-size: 40px;
+}
+
+#hero {
+  width: 400px;
+
+  .cell {
+    font-size: 40px;
+    padding: var(--space-2);
+  }
 }
 
 .hour-cell {
@@ -50,140 +71,4 @@ body {
     font-size: 32px;
     text-align: center;
   }
-}
-
-.combo-152 {
-  background-color: var(--brown);
-
-  .time {
-    background-color: var(--orange-yellow);
-    color: var(--vandar-poels-blue);
-  }
-
-  .sky {
-    background-color: var(--vandar-poels-blue);
-    color: var(--seashell-pink);
-  }
-
-  .cloud-line {
-    background-color: var(--seashell-pink);
-  }
-
-  .ground {
-    background-color: var(--dusky-green);
-    color: var(--seashell-pink);
-  }
-}
-
-.combo-149 {
-  background-color: var(--neutral-gray);
-
-  .time {
-    background-color: var(--spectrum-red);
-    color: var(--white);
-  }
-
-  .sky {
-    background-color: var(--white);
-    color: var(--black);
-  }
-
-  .cloud-line {
-    background-color: var(--spectrum-red);
-  }
-
-  .ground {
-    background-color: var(--white);
-    color: var(--black);
-  }
-}
-
-.combo-188 {
-  background-color: var(--eosine-pink);
-  color: var(--black);
-
-  .time {
-    background-color: var(--white);
-  }
-
-  .sky {
-    background-color: var(--white);
-  }
-
-  .cloud-line {
-    background-color: var(--calamine-blue);
-  }
-
-  .ground {
-    background-color: var(--white);
-  }  
-}
-
-.combo-21 {
-  background-color: var(--dull-violet-black);
-  color: var(--dull-violet-black);
-
-  .time {
-    background-color: var(--helvetia-blue);
-    color: var(--sulfur-yellow);
-  }
-
-  .sky {
-    background-color: var(--sulfur-yellow);
-  }
-
-  .cloud-line {
-    background-color: var(--spinel-red);
-  }
-
-  .ground {
-    background-color: var(--raw-sienna);
-    color: var(--sulfur-yellow);
-  }  
-}
-
-.combo-88 {
-  background-color: var(--dark-soft-violet);
-  color: var(--white);
-
-  .time {
-    background-color: var(--eugenia-red);
-  }
-
-  .sky {
-    background-color: var(--light-glaucous-blue);
-    color: var(--black);
-  }
-
-  .cloud-line {
-    background-color: var(--dark-soft-violet);
-  }
-
-  .ground {
-    background-color: var(--green);
-    color: var(--white);
-  }  
-}
-
-.combo-206 {
-  background-color: var(--cerulean-blue);
-  color: var(--white);
-
-  .time {
-    background-color: var(--peach-red);
-  }
-
-  .sky {
-    background-color: var(--pale-kings-blue);
-    color: var(--black);
-  }
-
-  .cloud-line {
-    background-color: var(--cerulean-blue);
-  }
-
-  .ground {
-    background-color: var(--pinkish-cinnamon);
-    color: var(--black);
-  }  
 }
