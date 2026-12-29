@@ -34,11 +34,14 @@ h1 {
   font-size: 36px;
 }
 
+.fs-xl {
+  font-size: 42px;
+}
+
 #hero {
   width: 250px;
 
   .cell {
-    font-size: 28px;
     padding: var(--space-2);
   }
 }

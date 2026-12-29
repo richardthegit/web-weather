@@ -12,3 +12,7 @@ img {
     height: auto;
     display: block;
 }
+
+.material-symbols-outlined {
+  font-size: inherit !important;
+}
