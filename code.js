@@ -88,16 +88,16 @@ function tc(element, classname, text) {
 function setVariableWeight(element, value, thinMax, medMax, suffix) {
   suffix = defaultArg(suffix, '');
   element.textContent = `${value}${suffix}`;
-  element.className = '';
+  element.classList.remove('fw-1', 'fw-2', 'fw-3');
   
   if (value <= thinMax) {
-    element.className = 'fw-1';
+    element.classList.add('fw-1');
   }
   else if (value <= medMax) {
-    element.className = 'fw-2';
+    element.classList.add('fw-2');
   }
   else {
-    element.className = 'fw-3';
+    element.classList.add('fw-3');
   }
 }
 
